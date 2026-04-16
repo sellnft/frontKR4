@@ -1,0 +1,11 @@
+# Node.js зависимости
+node_modules/
+
+# Файлы окружения
+.env
+
+# Логи
+*.log
+
+# IDE
+.vscode/
