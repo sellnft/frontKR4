@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  server-3000:
+    build: .
+    container_name: app-3000
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+  
+  server-3001:
+    build: .
+    container_name: app-3001
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+  
+  server-3002:
+    build: .
+    container_name: app-3002
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - server-3000
+      - server-3001
+      - server-3002
